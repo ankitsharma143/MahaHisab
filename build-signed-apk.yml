@@ -1,0 +1,104 @@
+name: Build Signed APK & Play Store AAB
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Auto-Extract Uploaded ZIP & Locate Android Project
+        id: locate
+        run: |
+          PROJECT_DIR=""
+          if [ -f "app/build.gradle" ]; then
+            PROJECT_DIR="."
+          elif [ -f "1_AndroidStudio_PlayStore_Project/app/build.gradle" ]; then
+            PROJECT_DIR="1_AndroidStudio_PlayStore_Project"
+          elif [ -f "MahaHisab_PlayStore_Complete_Kit/1_AndroidStudio_PlayStore_Project/app/build.gradle" ]; then
+            PROJECT_DIR="MahaHisab_PlayStore_Complete_Kit/1_AndroidStudio_PlayStore_Project"
+          else
+            ZIP_FILE=$(find . -maxdepth 2 \( -iname "*PlayStore*.zip" -o -iname "*MahaHisab*.zip" \) | head -n 1)
+            if [ -n "$ZIP_FILE" ]; then
+              echo "Extracting uploaded ZIP: $ZIP_FILE"
+              mkdir -p _extracted_kit
+              unzip -q -o "$ZIP_FILE" -d _extracted_kit
+              GRADLE_FILE=$(find _extracted_kit -name "build.gradle" -path "*/app/build.gradle" | head -n 1)
+              if [ -n "$GRADLE_FILE" ]; then
+                PROJECT_DIR=$(dirname "$(dirname "$GRADLE_FILE")")
+              fi
+            fi
+          fi
+
+          if [ -z "$PROJECT_DIR" ] || [ ! -f "$PROJECT_DIR/app/build.gradle" ]; then
+            echo "ERROR: Could not find app/build.gradle! Please upload MahaHisab_PlayStore_Complete_Kit.zip."
+            exit 1
+          fi
+          echo "Found Android project at: $PROJECT_DIR"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Accept Android SDK Licenses
+        run: |
+          SDK_MGR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDK_MGR" ]; then
+            yes | "$SDK_MGR" --licenses > /dev/null 2>&1 || true
+          fi
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Prepare Release Keystore (from GitHub Secrets or Auto-Generated)
+        env:
+          KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/release.jks"
+            echo "SIGNING_KEYSTORE_PATH=$GITHUB_WORKSPACE/release.jks" >> "$GITHUB_ENV"
+            echo "SIGNING_STORE_PASSWORD=$STORE_PASS" >> "$GITHUB_ENV"
+            echo "SIGNING_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "SIGNING_KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
+            echo "Using official Play Store Release Keystore from GitHub Secrets."
+          else
+            keytool -genkeypair -v -keystore "$GITHUB_WORKSPACE/release.jks" -alias mahahisab -keyalg RSA -keysize 2048 -validity 10000 -storepass mahahisab123 -keypass mahahisab123 -dname "CN=MahaIndustries, OU=App, O=MahaIndustries, L=UP, S=UP, C=IN"
+            echo "SIGNING_KEYSTORE_PATH=$GITHUB_WORKSPACE/release.jks" >> "$GITHUB_ENV"
+            echo "SIGNING_STORE_PASSWORD=mahahisab123" >> "$GITHUB_ENV"
+            echo "SIGNING_KEY_ALIAS=mahahisab" >> "$GITHUB_ENV"
+            echo "SIGNING_KEY_PASSWORD=mahahisab123" >> "$GITHUB_ENV"
+            echo "WARNING: SIGNING_KEYSTORE_BASE64 secret not set. Built with temporary signing key."
+          fi
+
+      - name: Build Signed Release APK & Play Store AAB
+        working-directory: ${{ env.PROJECT_DIR }}
+        env:
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+          ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
+        run: gradle assembleRelease bundleRelease --no-daemon --stacktrace
+
+      - name: Upload Signed APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MahaHisab-Signed-APK
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/release/*.apk
+
+      - name: Upload Play Store Signed AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MahaHisab-PlayStore-Signed-AAB
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/bundle/release/*.aab
