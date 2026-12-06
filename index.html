@@ -183,6 +183,101 @@
       background: rgba(255, 178, 72, 0.09);
       mix-blend-mode: multiply;
     }
+
+    /* === CLEAN MODERN USER-FRIENDLY UI POLISH === */
+    body {
+      background: #f5f7fb;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .kpi-card, #main-content .kpi-card {
+      border-radius: 16px !important;
+      border: 1px solid #e6edf5 !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+      padding: 14px 16px !important;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    body:not(.dark-mode):not(.eyecare-mode) #main-content .grid > .kpi-card:nth-child(6n+1) { background: linear-gradient(145deg, #f0fdf9 0%, #ffffff 78%) !important; border-color: #ccf2e6 !important; border-left: 3px solid #0f766e !important; }
+    body:not(.dark-mode):not(.eyecare-mode) #main-content .grid > .kpi-card:nth-child(6n+2) { background: linear-gradient(145deg, #f3f8ff 0%, #ffffff 78%) !important; border-color: #d6e6ff !important; border-left: 3px solid #2563eb !important; }
+    body:not(.dark-mode):not(.eyecare-mode) #main-content .grid > .kpi-card:nth-child(6n+3) { background: linear-gradient(145deg, #fffcf0 0%, #ffffff 78%) !important; border-color: #fce7b2 !important; border-left: 3px solid #d97706 !important; }
+    body:not(.dark-mode):not(.eyecare-mode) #main-content .grid > .kpi-card:nth-child(6n+4) { background: linear-gradient(145deg, #f8f5ff 0%, #ffffff 78%) !important; border-color: #e4d8ff !important; border-left: 3px solid #7c3aed !important; }
+    body:not(.dark-mode):not(.eyecare-mode) #main-content .grid > .kpi-card:nth-child(6n+5) { background: linear-gradient(145deg, #fff5f6 0%, #ffffff 78%) !important; border-color: #ffd6dc !important; border-left: 3px solid #e11d48 !important; }
+    body:not(.dark-mode):not(.eyecare-mode) #main-content .grid > .kpi-card:nth-child(6n+6) { background: linear-gradient(145deg, #f0fdfa 0%, #ffffff 78%) !important; border-color: #c5f3ec !important; border-left: 3px solid #0d9488 !important; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #0f766e 0%, #0d6962 100%);
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.22);
+    }
+    .btn-primary:active, .btn-secondary:active, .subtab-btn:active { transform: scale(0.98); }
+    .btn-secondary {
+      background: #ffffff;
+      border-color: #dbe3ee;
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .input-field {
+      border-radius: 12px;
+      border-color: #d6e0ec;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .subtab-btn {
+      border-radius: 999px;
+      border-color: #dde5f0;
+      padding: 8px 15px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.48);
+    }
+    .modal-box {
+      border-radius: 20px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+    }
+    .header-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.12s;
+      flex-shrink: 0;
+    }
+    .header-icon-btn:hover { background: #f1f5f9; }
+    .header-icon-btn:active { transform: scale(0.95); }
+    body.dark-mode .header-icon-btn { background: #0f172a; border-color: #334155; color: #f8fafc; }
+    body.eyecare-mode .header-icon-btn { background: #fffaf0; border-color: #d8c398; color: #2b2114; }
+    #header-more-menu {
+      position: fixed;
+      top: 58px;
+      right: 12px;
+      width: min(310px, calc(100vw - 24px));
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+      padding: 10px;
+      z-index: 65;
+    }
+    body.dark-mode #header-more-menu { background: #1e293b; border-color: #334155; }
+    body.eyecare-mode #header-more-menu { background: #fbf5e6; border-color: #e6d8b9; }
+    #header-more-menu .more-grid-btn {
+      width: 100%;
+      justify-content: flex-start !important;
+      padding: 9px 10px !important;
+      min-height: 40px !important;
+      font-size: 12px !important;
+      border-radius: 11px !important;
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-900">
@@ -213,7 +308,7 @@
 
     <!-- Desktop Sidebar -->
     <!-- Always-Visible Slim Left Vertical Scrollable Category Rail on Mobile Phone -->
-    <nav id="mobile-left-rail" class="md:hidden fixed inset-y-0 left-0 z-30 w-[52px] bg-white border-r border-slate-200 flex flex-col items-center py-2 gap-1.5 overflow-y-auto overscroll-contain shadow-sm">
+    <nav id="mobile-left-rail" class="hidden fixed inset-y-0 left-0 z-30 w-[52px] bg-white border-r border-slate-200 flex-col items-center py-2 gap-1.5 overflow-y-auto overscroll-contain shadow-sm">
       <button type="button" id="rail-expand-btn" class="w-10 h-10 shrink-0 rounded-xl bg-teal-700 text-white font-extrabold text-base flex items-center justify-center shadow" title="पूरा मेनू खोलें">☰</button>
       <button type="button" data-rail-tab="home" data-main-tab="home" class="w-10 h-10 shrink-0 rounded-xl flex flex-col items-center justify-center text-base hover:bg-teal-50" title="डैशबोर्ड"><span>📊</span><span class="text-[8px] font-bold leading-none mt-0.5">होम</span></button>
       <button type="button" data-rail-tab="house" data-main-tab="house" class="w-10 h-10 shrink-0 rounded-xl flex flex-col items-center justify-center text-base hover:bg-emerald-50" title="घर का हिसाब"><span>🏡</span><span class="text-[8px] font-bold leading-none mt-0.5">घर</span></button>
@@ -250,39 +345,48 @@
     </aside>
 
     <!-- Main Content Column -->
-    <div class="flex-1 ml-[52px] md:ml-64 flex flex-col min-h-screen pb-20 md:pb-6 min-w-0">
-      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-2.5 sm:px-4 py-2 flex items-center gap-2">
-        <!-- Sticky Universal Back Button -->
-        <button type="button" id="header-back-btn" class="hidden shrink-0 btn-secondary text-sm font-extrabold px-2.5 py-1.5 min-h-[36px] border-teal-300 text-teal-900 bg-teal-50" title="पिछली स्क्रीन पर वापस जाएं">←</button>
-        <!-- Fixed Logo & Title (Never overlaps or shrinks on mobile) -->
-        <div id="app-header-logo-wrap" class="flex items-center gap-2 shrink-0 max-w-[44%] sm:max-w-none select-none cursor-pointer">
-          <img src="data:image/png;base64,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" alt="MahaIndustries Logo" class="md:hidden h-9 w-auto max-w-[96px] rounded-lg bg-white px-1.5 py-0.5 border border-slate-200 shadow-sm object-contain shrink-0" />
-          <div class="hidden sm:block min-w-0">
-            <h2 id="page-title" class="font-bold text-sm sm:text-lg text-slate-900 truncate">मुख्य डैशबोर्ड</h2>
-            <p id="header-user-email" class="text-[11px] text-emerald-700 font-semibold truncate">● फोन में सुरक्षित सेव (100% निजी)</p>
+    <div class="flex-1 ml-0 md:ml-64 flex flex-col min-h-screen pb-20 md:pb-6 min-w-0">
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-2.5 sm:px-5 py-2 flex items-center justify-between gap-2 shadow-[0_1px_6px_rgba(15,23,42,0.05)]">
+        <div class="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
+          <!-- Mobile Clean Menu Drawer Button -->
+          <button type="button" id="mobile-header-menu-btn" class="md:hidden header-icon-btn bg-teal-50 border-teal-200 text-teal-900 font-extrabold" title="मेनू खोलें">☰</button>
+          <!-- Sticky Universal Back Button -->
+          <button type="button" id="header-back-btn" class="hidden header-icon-btn bg-teal-50 border-teal-300 text-teal-900 font-extrabold" title="पिछली स्क्रीन पर वापस जाएं">←</button>
+          <!-- Clean Brand Title (Never Overlaps Icons!) -->
+          <div id="app-header-logo-wrap" class="min-w-0 flex-1 select-none cursor-pointer">
+            <h2 id="page-title" class="font-extrabold text-sm sm:text-base text-slate-900 truncate leading-tight">मुख्य डैशबोर्ड</h2>
+            <p id="header-user-email" class="hidden sm:block text-[11px] text-emerald-700 font-semibold truncate">● सुरक्षित क्लाउड व लोकल सेव</p>
           </div>
         </div>
-        <!-- Horizontally Scrollable Action Toolbar -->
-        <div class="flex-1 min-w-0 overflow-x-auto no-scrollbar">
-          <div class="flex items-center justify-start sm:justify-end gap-1.5 w-max ml-auto py-0.5">
-            <button type="button" id="pwa-install-btn" class="hidden shrink-0 btn-primary text-xs px-2.5 py-1.5 min-h-[36px]" title="Android App Install करें">📲 <span class="hidden sm:inline">Install</span></button>
-            <button type="button" id="header-notif-btn" class="shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px] border-indigo-300 text-indigo-800 bg-indigo-50" title="दैनिक 8 AM / 7 PM हिसाब नोटिफिकेशन">🔔</button>
-            <button type="button" id="header-dark-btn" class="shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px]" title="डार्क / लाइट मोड">🌙</button>
-            <button type="button" id="header-speak-btn" class="shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px] border-teal-300 text-teal-800 bg-teal-50" title="बोलकर कोई भी हिसाब पूछें और सुनें">🗣️ <span class="hidden lg:inline">पूछें</span></button>
-            <button type="button" id="header-lock-btn" class="hidden shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px] border-slate-300 text-slate-700" title="ऐप लॉक करें">🔒</button>
-            <button type="button" id="header-scan-btn" class="shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px] border-rose-300 text-rose-800 bg-rose-50" title="पर्ची / बिल कैमरा स्कैनर">📸 <span class="hidden lg:inline">स्कैन</span></button>
-            <button type="button" id="header-diary-btn" class="shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px] border-purple-300 text-purple-800 bg-purple-50" title="निजी डायरी (बोलकर लिखें व सुनें)">📓 <span class="hidden lg:inline">डायरी</span></button>
-            <button type="button" id="header-sms-btn" class="shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px] border-indigo-300 text-indigo-800 bg-indigo-50" title="SMS / UPI मैसेज से ऑटो-एंट्री">📲 <span class="hidden lg:inline">SMS</span></button>
-            <button type="button" id="header-staff-btn" class="shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px] border-amber-300 text-amber-900 bg-amber-50" title="Owner / Staff लॉक मोड">👑 <span class="hidden lg:inline">Owner</span></button>
-            <button type="button" id="header-pro-btn" class="shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px] border-amber-400 text-amber-900 bg-amber-50 font-extrabold" title="विज्ञापन हटाएं — MahaHisab Pro (₹199/माह या ₹599 Lifetime)">👑 <span id="header-pro-label">No Ads</span></button>
-            <button type="button" id="header-calc-btn" class="shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px]" title="स्मार्ट कैलकुलेटर">🧮</button>
-            <button type="button" id="header-voice-btn" class="shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px] border-amber-300 text-amber-800 bg-amber-50" title="बोलकर एंट्री करें">🎙️ <span class="hidden sm:inline">बोलकर लिखें</span></button>
-            <button type="button" id="quick-search-open-btn" class="shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px]" title="पूरे ऐप में खोजें">🔍 <span class="hidden sm:inline">खोजें</span></button>
-            <button type="button" id="header-install-btn" class="shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px] border-emerald-300 text-emerald-900 bg-emerald-50" title="फोन में ऐप इंस्टॉल करें">⬇️ <span class="hidden lg:inline">इंस्टॉल</span></button>
-            <button type="button" id="header-share-app-btn" class="shrink-0 btn-secondary text-xs px-2.5 py-1.5 min-h-[36px] border-sky-300 text-sky-900 bg-sky-50" title="ऐप शेयर करें">📤 <span class="hidden lg:inline">शेयर</span></button>
-          </div>
+        <!-- Clean Zero-Overlap Action Bar (Only 4 Compact Buttons on Phone!) -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="pwa-install-btn" class="hidden shrink-0 btn-primary text-xs px-2.5 py-1.5 min-h-[36px]" title="Android App Install करें">📲 <span class="hidden sm:inline">Install</span></button>
+          <button type="button" id="header-scan-btn" class="header-icon-btn bg-rose-50 border-rose-200 text-rose-700" title="पर्ची / बिल कैमरा स्कैनर">📸</button>
+          <button type="button" id="header-voice-btn" class="header-icon-btn bg-amber-50 border-amber-200 text-amber-800" title="बोलकर एंट्री करें">🎙️</button>
+          <button type="button" id="quick-search-open-btn" class="header-icon-btn" title="पूरे ऐप में खोजें">🔍</button>
+          <button type="button" id="header-more-btn" class="header-icon-btn bg-slate-100 border-slate-200 text-slate-800 font-extrabold" title="अन्य स्मार्ट टूल्स">⋯</button>
         </div>
       </header>
+      <!-- Clean Floating More Tools Popover (Theme, No Ads, Calculator, Diary, SMS, Speak, Share) -->
+      <div id="header-more-menu" class="hidden space-y-2">
+        <div class="flex items-center justify-between px-1 pb-1 border-b border-slate-100">
+          <span class="text-xs font-extrabold text-slate-700">✨ स्मार्ट टूल्स (Quick Tools)</span>
+          <button type="button" id="header-more-close" class="text-xs font-bold text-slate-400 hover:text-slate-700 px-1.5">✕</button>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" id="header-pro-btn" class="more-grid-btn btn-secondary border-amber-400 text-amber-900 bg-amber-50 font-extrabold col-span-2" title="विज्ञापन हटाएं — MahaHisab Pro (₹199/माह या ₹599 Lifetime)">👑 <span id="header-pro-label">No Ads (Pro Plan)</span></button>
+          <button type="button" id="header-dark-btn" class="more-grid-btn btn-secondary border-amber-200 text-amber-950 bg-amber-50/70" title="लाइट / डार्क / आई केयर मोड">☀️ <span>थीम बदलें</span></button>
+          <button type="button" id="header-speak-btn" class="more-grid-btn btn-secondary border-teal-200 text-teal-900 bg-teal-50/70" title="बोलकर कोई भी हिसाब पूछें">🗣️ <span>बोलकर पूछें</span></button>
+          <button type="button" id="header-diary-btn" class="more-grid-btn btn-secondary border-purple-200 text-purple-900 bg-purple-50/70" title="निजी डायरी">📓 <span>निजी डायरी</span></button>
+          <button type="button" id="header-sms-btn" class="more-grid-btn btn-secondary border-indigo-200 text-indigo-900 bg-indigo-50/70" title="SMS / UPI ऑटो-एंट्री">📲 <span>SMS एंट्री</span></button>
+          <button type="button" id="header-calc-btn" class="more-grid-btn btn-secondary" title="स्मार्ट कैलकुलेटर">🧮 <span>कैलकुलेटर</span></button>
+          <button type="button" id="header-notif-btn" class="more-grid-btn btn-secondary border-blue-200 text-blue-900 bg-blue-50/70" title="दैनिक अलर्ट">🔔 <span>अलर्ट</span></button>
+          <button type="button" id="header-staff-btn" class="more-grid-btn btn-secondary border-amber-200 text-amber-900 bg-amber-50/70" title="Owner / Staff लॉक">👑 <span>Owner मोड</span></button>
+          <button type="button" id="header-install-btn" class="more-grid-btn btn-secondary border-emerald-200 text-emerald-900 bg-emerald-50/70" title="फोन में इंस्टॉल करें">⬇️ <span>इंस्टॉल</span></button>
+          <button type="button" id="header-share-app-btn" class="more-grid-btn btn-secondary border-sky-200 text-sky-900 bg-sky-50/70 col-span-2" title="ऐप शेयर करें">📤 <span>ऐप शेयर करें</span></button>
+          <button type="button" id="header-lock-btn" class="hidden more-grid-btn btn-secondary col-span-2" title="ऐप लॉक करें">🔒 <span>ऐप लॉक करें</span></button>
+        </div>
+      </div>
 
       <div id="staff-mode-banner" class="hidden bg-amber-500 text-white px-4 py-2 text-xs font-bold flex flex-wrap items-center justify-between gap-2 shadow-sm"><span>👨‍💼 स्टाफ मोड चालू है — प्राइवेट प्रॉफिट, नकद बैलेंस, निजी डायरी और डेटा Delete लॉक हैं।</span><button type="button" id="staff-unlock-btn" class="px-3 py-1 rounded-lg bg-white text-amber-900 font-bold text-xs shadow-sm">👑 Owner अनलॉक</button></div>
       <div id="user-validity-banner" class="hidden bg-rose-600 text-white px-4 py-2 text-xs font-bold flex flex-wrap items-center justify-between gap-2 shadow-sm"><span id="user-validity-msg"></span><a id="user-validity-wa-btn" href="#" target="_blank" class="px-3 py-1 rounded-lg bg-white text-rose-900 font-bold text-xs shadow-sm">📲 एडमिन को अनुरोध भेजें</a></div>
@@ -290,7 +394,7 @@
     </div>
 
     <!-- Mobile Bottom Navigation -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 grid grid-cols-6 py-1.5 px-0.5 shadow-lg">
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/80 grid grid-cols-6 py-1.5 px-1 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
       <button type="button" data-main-tab="home" class="nav-btn active flex flex-col items-center justify-center py-1 text-[11px] text-slate-600"><span class="nav-pill px-3 py-0.5 rounded-full text-base">📊</span><span>Home</span></button>
       <button type="button" data-main-tab="house" class="nav-btn flex flex-col items-center justify-center py-1 text-[11px] text-slate-600"><span class="nav-pill px-3 py-0.5 rounded-full text-base">🏡</span><span>House</span></button>
       <button type="button" data-main-tab="parchuni" class="nav-btn flex flex-col items-center justify-center py-1 text-[10px] text-slate-600"><span class="nav-pill px-2.5 py-0.5 rounded-full text-base">🏪</span><span>परचूनी</span></button>
@@ -10989,7 +11093,7 @@
         document.body.classList.toggle("eyecare-mode", m === "eyecare");
         const btn = document.getElementById("header-dark-btn");
         if (btn) {
-          btn.textContent = m === "dark" ? "🌙" : (m === "eyecare" ? "👁️" : "☀️");
+          btn.innerHTML = m === "dark" ? "🌙 <span>डार्क मोड</span>" : (m === "eyecare" ? "👁️ <span>आई केयर</span>" : "☀️ <span>लाइट मोड</span>");
           btn.title = m === "dark" ? "डार्क मोड (Dark)" : (m === "eyecare" ? "आई केयर मोड (Eye Care)" : "लाइट मोड (Light)");
         }
       },
@@ -11618,6 +11722,19 @@
       document.getElementById("pwa-install-btn").addEventListener("click", triggerPWAInstall);
       document.getElementById("header-notif-btn").addEventListener("click", () => openDailyNotificationModal("आज का दैनिक हिसाब रिमाइंडर"));
       document.getElementById("header-dark-btn").addEventListener("click", () => AppLanguageEngine.cycleThemeMode());
+      document.getElementById("mobile-header-menu-btn")?.addEventListener("click", () => openMobileSidebar());
+      const _moreBtn = document.getElementById("header-more-btn");
+      const _moreMenu = document.getElementById("header-more-menu");
+      if (_moreBtn && _moreMenu) {
+        _moreBtn.addEventListener("click", (e) => { e.stopPropagation(); _moreMenu.classList.toggle("hidden"); });
+        document.getElementById("header-more-close")?.addEventListener("click", () => _moreMenu.classList.add("hidden"));
+        _moreMenu.querySelectorAll("button").forEach(b => b.addEventListener("click", () => _moreMenu.classList.add("hidden")));
+        document.addEventListener("click", (e) => {
+          if (!_moreMenu.classList.contains("hidden") && !_moreMenu.contains(e.target) && e.target !== _moreBtn) {
+            _moreMenu.classList.add("hidden");
+          }
+        });
+      }
       document.getElementById("header-speak-btn").addEventListener("click", () => openVoiceAssistantModal());
       document.getElementById("header-lock-btn").addEventListener("click", lockAppWithPin);
       document.getElementById("header-scan-btn").addEventListener("click", () => openParchiScannerModal());
@@ -11936,6 +12053,49 @@
     } catch (e) {}
     return origClick.apply(this, arguments);
   };
+
+  // Native Android Speech-to-Text Polyfill for WebView (makes ALL 🎙️ voice buttons work 100% natively in APK!)
+  if (window.AndroidBridge && typeof window.AndroidBridge.startNativeSpeech === 'function') {
+    let activeRec = null;
+    window.__onNativeSpeechResult = function(text) {
+      if (!activeRec) return;
+      const rec = activeRec;
+      activeRec = null;
+      try {
+        if (typeof rec.onresult === 'function') {
+          rec.onresult({ resultIndex: 0, results: [[{ transcript: String(text || ''), confidence: 0.99 }]] });
+        }
+      } catch (e) {}
+      try { if (typeof rec.onend === 'function') rec.onend(); } catch (e) {}
+    };
+    window.__onNativeSpeechError = function(errMsg) {
+      if (!activeRec) return;
+      const rec = activeRec;
+      activeRec = null;
+      try { if (typeof rec.onerror === 'function') rec.onerror({ error: String(errMsg || 'no-speech') }); } catch (e) {}
+      try { if (typeof rec.onend === 'function') rec.onend(); } catch (e) {}
+    };
+    class NativeAndroidSpeechRecognition {
+      constructor() {
+        this.lang = 'hi-IN';
+        this.continuous = false;
+        this.interimResults = false;
+        this.onresult = null;
+        this.onerror = null;
+        this.onend = null;
+        this.onstart = null;
+      }
+      start() {
+        activeRec = this;
+        try { if (typeof this.onstart === 'function') this.onstart(); } catch (e) {}
+        try { window.AndroidBridge.startNativeSpeech(this.lang || 'hi-IN'); } catch (e) { window.__onNativeSpeechError('start-failed'); }
+      }
+      stop() { activeRec = null; try { if (typeof this.onend === 'function') this.onend(); } catch (e) {} }
+      abort() { this.stop(); }
+    }
+    window.SpeechRecognition = NativeAndroidSpeechRecognition;
+    window.webkitSpeechRecognition = NativeAndroidSpeechRecognition;
+  }
 })();
 </script>
 
