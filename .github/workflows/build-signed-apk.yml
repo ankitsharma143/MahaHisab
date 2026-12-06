@@ -18,12 +18,12 @@ jobs:
           PROJECT_DIR=""
           if [ -f "app/build.gradle" ]; then
             PROJECT_DIR="."
-          elif [ -f "1_Android_Studio_Project/app/build.gradle" ]; then
-            PROJECT_DIR="1_Android_Studio_Project"
-          elif [ -f "MahaHisab_PlayStore_Complete_Kit/1_Android_Studio_Project/app/build.gradle" ]; then
-            PROJECT_DIR="MahaHisab_PlayStore_Complete_Kit/1_Android_Studio_Project"
+          elif [ -f "1_AndroidStudio_PlayStore_Project/app/build.gradle" ]; then
+            PROJECT_DIR="1_AndroidStudio_PlayStore_Project"
+          elif [ -f "MahaHisab_PlayStore_Complete_Kit/1_AndroidStudio_PlayStore_Project/app/build.gradle" ]; then
+            PROJECT_DIR="MahaHisab_PlayStore_Complete_Kit/1_AndroidStudio_PlayStore_Project"
           else
-            ZIP_FILE=$(find . -maxdepth 2 -iname "*PlayStore*.zip" -o -iname "*MahaHisab*.zip" | head -n 1)
+            ZIP_FILE=$(find . -maxdepth 2 \( -iname "*PlayStore*.zip" -o -iname "*MahaHisab*.zip" \) | head -n 1)
             if [ -n "$ZIP_FILE" ]; then
               echo "Extracting uploaded ZIP: $ZIP_FILE"
               mkdir -p _extracted_kit
@@ -36,7 +36,7 @@ jobs:
           fi
 
           if [ -z "$PROJECT_DIR" ] || [ ! -f "$PROJECT_DIR/app/build.gradle" ]; then
-            echo "ERROR: Could not find app/build.gradle! Please upload MahaHisab_PlayStore_Complete_Kit.zip or 1_Android_Studio_Project."
+            echo "ERROR: Could not find app/build.gradle! Please upload MahaHisab_PlayStore_Complete_Kit.zip."
             exit 1
           fi
           echo "Found Android project at: $PROJECT_DIR"
@@ -48,10 +48,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Set up Gradle 8.6
-        uses: gradle/actions/setup-gradle@v3
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.6'
+          gradle-version: '8.7'
 
       - name: Prepare Release Keystore (from GitHub Secrets or Auto-Generated)
         env:
@@ -82,7 +82,7 @@ jobs:
           ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
           ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
           ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
-        run: gradle assembleRelease bundleRelease --no-daemon
+        run: gradle assembleRelease bundleRelease --no-daemon --stacktrace
 
       - name: Upload Signed APK Artifact
         uses: actions/upload-artifact@v4
